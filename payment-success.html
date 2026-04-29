@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment received — UNICISTUDY</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#1F2937;
+       color:#fff;display:flex;flex-direction:column;align-items:center;
+       justify-content:center;height:100vh;margin:0;padding:24px;
+       text-align:center}
+  .card{background:rgba(255,255,255,.06);border-radius:16px;padding:32px;
+        max-width:420px;width:100%}
+  h1{font-size:1.6rem;margin:0 0 12px;color:#10b981}
+  p{opacity:.9;line-height:1.55;margin:8px 0}
+  a.btn{margin-top:20px;display:inline-block;background:#10b981;color:#fff;
+        padding:14px 28px;border-radius:10px;text-decoration:none;
+        font-weight:600;transition:transform .15s}
+  a.btn:hover{transform:translateY(-2px)}
+  .muted{margin-top:24px;font-size:.85rem;opacity:.65;line-height:1.5}
+  .check{font-size:48px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="check">✅</div>
+  <h1>Payment received</h1>
+  <p>Returning you to the UNICISTUDY Courier app…</p>
+  <a class="btn" id="open" href="#">Open app manually</a>
+  <p class="muted">
+    If the app doesn't open automatically, tap "Open app manually" above.<br>
+    Your application has been recorded — you can also email your Stripe
+    receipt to <strong>unicistudyflotila@gmail.com</strong> if needed.
+  </p>
+</div>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const sid = params.get('session_id') || '';
+  const deepLink = 'unicistudy-courier://payment-success?session_id='
+                   + encodeURIComponent(sid);
+  document.getElementById('open').href = deepLink;
+  // Auto-redirect after 300ms (so the success card renders briefly).
+  setTimeout(() => { window.location.href = deepLink; }, 300);
+</script>
+</body>
+</html>
